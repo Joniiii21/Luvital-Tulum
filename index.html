@@ -3,221 +3,273 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Luvital - Contacto & Reseñas</title>
-  
-  <!-- Pagina de iconos -->
+  <title>Luvital · Consultorio dental en Tulum</title>
+  <meta name="description" content="Luvital, consultorio dental en Tulum. Agenda tu cita por WhatsApp, encuentra la ubicación y conoce nuestros tratamientos.">
+  <meta name="theme-color" content="#16181b">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <style>
-    /* Estilos generales */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      --grafito: #16181b;
+      --carbon: #1f2226;
+      --acero: #34383d;
+      --plata: #a9aeb5;
+      --niebla: #e6e8ea;
+      --blanco: #ffffff;
+      --radio: 14px;
+      --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
     }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background-color: #0f172a;
-      color: #ffffff;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100vh;
-      padding: 32px 16px;
-      position: relative;
+      background: var(--grafito);
+      color: var(--niebla);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--blanco); outline-offset: 3px; }
 
-    /* Video de Fondo */
+    /* Fondo en video */
     .bg-video {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      position: fixed; inset: 0;
+      width: 100%; height: 100%;
       object-fit: cover;
       z-index: -2;
-      filter: blur(3px) scale(1.03); /* Ligeramente difuminado */
+      filter: grayscale(1) contrast(1.05);
     }
-
-    /* Capa oscura superpuesta */
     .bg-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(15, 23, 42, 0.55); /* Capa traslúcida para legibilidad */
+      position: fixed; inset: 0;
+      background: linear-gradient(180deg, rgba(22,24,27,.72) 0%, rgba(22,24,27,.86) 60%, rgba(22,24,27,.94) 100%);
       z-index: -1;
     }
 
-    /* Contenedor central (Sin tarjeta contenedora fija) */
-    .container {
-      width: 100%;
-      max-width: 380px;
+    .wrap { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
+    .hero {
+      min-height: 100svh;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
       text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      padding: 48px 0 40px;
     }
-
-    /* Logo destacado con resplandor para no opacarse */
-    .logo-wrapper {
-      width: 130px;
-      height: 130px;
-      background: rgba(255, 255, 255, 0.95);
+    .logo {
+      width: 124px; height: 124px;
+      background: rgba(255,255,255,.96);
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 16px;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-      padding: 12px;
-    }
-    .logo-img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    /* Encabezados claros sobre el video */
-    h1 {
-      font-size: 1.6rem;
-      color: #ffffff;
-      font-weight: 700;
-      margin-bottom: 6px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
-    }
-    .subtitle {
-      font-size: 0.9rem;
-      color: #e2e8f0;
-      margin-bottom: 28px;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
-      font-weight: 500;
-    }
-
-    /* Botón Principal (Google) */
-    .btn-featured {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      padding: 16px;
-      margin-bottom: 14px;
-      background: linear-gradient(135deg, #1a73e8, #1557b0);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.95rem;
-      border-radius: 14px;
-      box-shadow: 0 6px 20px rgba(26, 115, 232, 0.4);
-      transition: transform 0.2s;
-    }
-
-    /* Botones Secundarios Glassmorphism */
-    .btn-secondary {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
       padding: 14px;
-      margin-bottom: 12px;
-      background: rgba(255, 255, 255, 0.92);
-      color: #1e293b;
-      text-decoration: none;
+      display: grid; place-items: center;
+      box-shadow: 0 0 0 6px rgba(255,255,255,.08), 0 14px 40px rgba(0,0,0,.45);
+      margin-bottom: 26px;
+    }
+    .logo img { width: 100%; height: 100%; object-fit: contain; }
+    h1 {
+      font-family: var(--serif);
       font-weight: 600;
-      font-size: 0.9rem;
-      border-radius: 14px;
+      font-size: clamp(2.6rem, 9vw, 4.2rem);
+      line-height: 1.05;
+      letter-spacing: -.01em;
+      color: var(--blanco);
+    }
+    .tagline {
+      max-width: 30ch;
+      margin: 14px auto 32px;
+      font-size: 1.05rem;
+      color: var(--plata);
+    }
+
+    .actions { width: 100%; max-width: 400px; display: grid; gap: 12px; }
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      padding: 16px 18px;
+      border-radius: var(--radio);
+      font-weight: 600; font-size: .98rem;
+      transition: transform .15s, background .2s, border-color .2s;
+    }
+    .btn i { font-size: 1.2rem; }
+    .btn:active { transform: scale(.97); }
+    .btn-main { background: var(--blanco); color: var(--grafito); }
+    .btn-main i { color: #1fa855; }
+    .btn-main:hover { background: var(--niebla); }
+    .btn-line {
+      background: rgba(31,34,38,.72);
+      border: 1px solid var(--acero);
+      color: var(--niebla);
       backdrop-filter: blur(8px);
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      transition: all 0.2s;
     }
+    .btn-line:hover { border-color: var(--plata); }
 
-    /* Tamaño de Iconos */
-    .btn-featured i, .btn-secondary i {
-      font-size: 1.15rem;
+    .social { display: flex; justify-content: center; gap: 12px; margin-top: 22px; }
+    .social a {
+      width: 52px; height: 52px; display: grid; place-items: center;
+      border-radius: 50%;
+      border: 1px solid var(--acero);
+      background: rgba(31,34,38,.72);
+      font-size: 1.3rem;
+      transition: border-color .2s, background .2s;
     }
-    
-    /* Colores personalizados para los iconos */
-    .fa-star {
-      color: #fbbc04;
-    }
-    .fa-whatsapp {
-      color: #25d366;
-    }
-    .fa-location-dot {
-      color: #ea4335;
-    }
-    .fa-instagram {
-      color: #e1306c;
-    }
-    .fa-facebook {
-      color: #1877f2;
-    }
+    .social a:hover { border-color: var(--plata); background: var(--acero); }
 
-    /* Efectos táctiles */
-    .btn-featured:active, .btn-secondary:active {
-      transform: scale(0.97);
-    }
+    .scroll-hint { margin-top: 36px; color: var(--plata); font-size: .85rem; }
+    .scroll-hint i { display: block; margin-top: 6px; }
 
-    /* Pie de página */
-    .footer-text {
-      margin-top: 20px;
-      font-size: 0.8rem;
-      color: #cbd5e1;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    /* Secciones */
+    section.block { padding: 64px 0; background: var(--grafito); border-top: 1px solid var(--acero); }
+    section.block.alt { background: var(--carbon); }
+    h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(1.7rem, 5vw, 2.3rem);
+      line-height: 1.15;
+      color: var(--blanco);
+      margin-bottom: 12px;
+    }
+    .lead { color: var(--plata); max-width: 56ch; margin-bottom: 32px; }
+
+    /* Servicios */
+    .grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+    .item {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 20px;
+      border: 1px solid var(--acero);
+      border-radius: var(--radio);
+      background: var(--grafito);
+    }
+    .item i { font-size: 1.3rem; color: var(--plata); margin-top: 3px; width: 26px; text-align: center; }
+    .item h3 { font-size: 1.02rem; color: var(--blanco); font-weight: 600; margin-bottom: 2px; }
+    .item p { font-size: .92rem; color: var(--plata); }
+
+    /* Reseñas */
+    .reviews { text-align: center; }
+    .stars { color: var(--niebla); font-size: 1.5rem; letter-spacing: 6px; margin-bottom: 18px; }
+    .reviews .lead { margin-left: auto; margin-right: auto; }
+    .reviews .btn { display: inline-flex; width: auto; padding: 16px 30px; }
+
+    /* Ubicación */
+    .where { display: grid; gap: 22px; }
+    .where .btn { width: fit-content; }
+
+    footer {
+      padding: 32px 0 40px;
+      background: var(--grafito);
+      border-top: 1px solid var(--acero);
+      text-align: center;
+      font-size: .85rem;
+      color: var(--plata);
+    }
+    footer .links { display: flex; justify-content: center; gap: 22px; margin-bottom: 12px; font-size: 1.2rem; }
+    footer .links a:hover { color: var(--blanco); }
+
+    @media (min-width: 720px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+      .item { flex-direction: column; gap: 10px; }
+      .item i { text-align: left; }
+      .where { grid-template-columns: 1.3fr 1fr; align-items: center; }
+      section.block { padding: 88px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .bg-video { display: none; }
+      body { background: var(--grafito); }
     }
   </style>
 </head>
 <body>
 
-  <!-- Video loop de fondo -->
-  <video autoplay loop muted playsinline class="bg-video">
+  <video autoplay loop muted playsinline class="bg-video" aria-hidden="true">
     <source src="VIDLOOP.mp4" type="video/mp4">
   </video>
-  
-  <!-- Capa oscura superpuesta -->
   <div class="bg-overlay"></div>
 
-  <div class="container">
-    <!-- Contenedor del Logo destacado -->
-    <div class="logo-wrapper">
-      <img src="logoluv.png" alt="logo clinica" class="logo-img">
+  <header class="hero">
+    <div class="wrap">
+      <div class="logo" style="margin-inline:auto">
+        <img src="logoluv.png" alt="Logo de Luvital">
+      </div>
+
+      <h1>Luvital</h1>
+      <p class="tagline">Enfocado en la salud dental de los tulumenses</p>
+
+      <nav class="actions" style="margin-inline:auto" aria-label="Contacto">
+        <a class="btn btn-main" href="https://wa.me/529841873403?text=Hola,%20quisiera%20agendar%20una%20cita" target="_blank" rel="noopener">
+          <i class="fa-brands fa-whatsapp"></i> Agendar cita por WhatsApp
+        </a>
+        <a class="btn btn-line" href="https://g.page/r/CZT7aVdfVu5SEBM/review" target="_blank" rel="noopener">
+          <i class="fa-solid fa-star"></i> Dejar reseña en Google
+        </a>
+        <a class="btn btn-line" href="https://maps.app.goo.gl/9ZtXss2aP8SA1PSe9" target="_blank" rel="noopener">
+          <i class="fa-solid fa-location-dot"></i> Cómo llegar
+        </a>
+      </nav>
+
+      <div class="social">
+        <a href="https://www.instagram.com/luvitalconsultoriodental" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.facebook.com/share/1DivYdAotk/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      </div>
+
+      <p class="scroll-hint">Conoce más<i class="fa-solid fa-chevron-down"></i></p>
     </div>
+  </header>
 
-    <h1>Luvital</h1>
-    <p class="subtitle">Enfocado en la salud dental de los Tulumenses</p>
+  <main>
+    <!-- Edita estos servicios según los tratamientos reales del consultorio -->
+    <section class="block" id="tratamientos">
+      <div class="wrap">
+        <h2>Tratamientos</h2>
+        <p class="lead">Atención dental para toda la familia, con trato cercano y explicaciones claras en cada paso.</p>
+        <div class="grid">
+          <div class="item"><i class="fa-solid fa-tooth"></i><div><h3>Limpieza y revisión</h3><p>Cuida tu sonrisa y detecta a tiempo cualquier problema.</p></div></div>
+          <div class="item"><i class="fa-solid fa-wand-magic-sparkles"></i><div><h3>Blanqueamiento</h3><p>Recupera el tono natural de tus dientes.</p></div></div>
+          <div class="item"><i class="fa-solid fa-teeth"></i><div><h3>Ortodoncia</h3><p>Alinea tu sonrisa con un plan a tu medida.</p></div></div>
+          <div class="item"><i class="fa-solid fa-screwdriver-wrench"></i><div><h3>Restauraciones</h3><p>Resinas y reparaciones para devolver función y estética.</p></div></div>
+          <div class="item"><i class="fa-solid fa-user-doctor"></i><div><h3>Cirugías y extracciones</h3><p>Procedimientos realizados con cuidado y seguimiento después.</p></div></div>
+          <div class="item"><i class="fa-solid fa-kit-medical"></i><div><h3>Urgencias dentales</h3><p>Escríbenos por WhatsApp y te orientamos.</p></div></div>
+        </div>
+      </div>
+    </section>
 
-    <!-- Botón Reseña google -->
-    <a href="https://g.page/r/CZT7aVdfVu5SEBM/review" target="_blank" class="btn-featured">
-      <i class="fa-solid fa-star"></i> Dejar Reseña en Google
-    </a>
+    <section class="block alt reviews" id="resenas">
+      <div class="wrap">
+        <div class="stars" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <h2>Tu opinión nos ayuda a mejorar</h2>
+        <p class="lead">Si te atendimos en Luvital, cuéntanos cómo te fue. Solo toma un minuto.</p>
+        <a class="btn btn-main" href="https://g.page/r/CZT7aVdfVu5SEBM/review" target="_blank" rel="noopener">
+          <i class="fa-brands fa-google" style="color:#1a73e8"></i> Escribir una reseña
+        </a>
+      </div>
+    </section>
 
-    <!-- Botón Agendar por WhatsApp -->
-    <a href="https://wa.me/529841873403?text=Hola,%20quisiera%20agendar%20una%20cita" target="_blank" class="btn-secondary">
-      <i class="fa-brands fa-whatsapp"></i> Agendar Cita por WhatsApp
-    </a>
+    <section class="block" id="ubicacion">
+      <div class="wrap where">
+        <div>
+          <h2>Visítanos en Tulum</h2>
+          <p class="lead" style="margin-bottom:0">Abre la ubicación en Google Maps y llega directo a tu cita.</p>
+        </div>
+        <a class="btn btn-line" href="https://maps.app.goo.gl/9ZtXss2aP8SA1PSe9" target="_blank" rel="noopener">
+          <i class="fa-solid fa-location-dot"></i> Abrir en Google Maps
+        </a>
+      </div>
+    </section>
+  </main>
 
-    <!-- Botón Ubicación -->
-    <a href="https://maps.app.goo.gl/9ZtXss2aP8SA1PSe9" target="_blank" class="btn-secondary">
-      <i class="fa-solid fa-location-dot"></i> Cómo llegar (Google Maps)
-    </a>
+  <footer>
+    <div class="wrap">
+      <div class="links">
+        <a href="https://wa.me/529841873403" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="https://www.instagram.com/luvitalconsultoriodental" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.facebook.com/share/1DivYdAotk/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      </div>
+      <p>© <span id="y">2026</span> Luvital · Tulum, Quintana Roo</p>
+    </div>
+  </footer>
 
-    <!-- Botón Instagram -->
-    <a href="https://www.instagram.com/luvitalconsultoriodental" target="_blank" class="btn-secondary">
-      <i class="fa-brands fa-instagram"></i> Mira nuestros Tratamientos
-    </a>
-
-    <!-- Botón Facebook -->
-    <a href="https://www.facebook.com/share/1DivYdAotk/" target="_blank" class="btn-secondary">
-      <i class="fa-brands fa-facebook"></i> Síguenos en Facebook
-    </a>
-
-    <p class="footer-text">Toca cualquiera de las opciones para ir directo</p>
-  </div>
-
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
 </body>
 </html>
