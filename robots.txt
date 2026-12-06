@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://luvital-tulum.vercel.app/sitemap.xml
