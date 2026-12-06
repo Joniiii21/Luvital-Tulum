@@ -106,16 +106,35 @@
     }
     .btn-line:hover { border-color: var(--plata); }
 
+    /* Colores de marca para identificar cada acción */
+    .fa-whatsapp  { color: #25d366; }
+    .fa-star      { color: #fbbc04; }
+    .fa-location-dot { color: #ea4335; }
+    .fa-instagram { color: #e1306c; }
+    .fa-facebook-f { color: #1877f2; }
+    .fa-google    { color: #4285f4; }
+
+    /* WhatsApp: botón verde, el más llamativo */
+    .btn-wa { background: #25d366; color: #06210f; box-shadow: 0 8px 24px rgba(37,211,102,.28); }
+    .btn-wa i { color: #06210f; }
+    .btn-wa:hover { background: #3be07b; }
+
+    /* Botones de reseña y mapa con borde del color de su ícono */
+    .btn-review { border-color: rgba(251,188,4,.55); }
+    .btn-review:hover { border-color: #fbbc04; background: rgba(251,188,4,.08); }
+    .btn-map { border-color: rgba(234,67,53,.55); }
+    .btn-map:hover { border-color: #ea4335; background: rgba(234,67,53,.08); }
+
     .social { display: flex; justify-content: center; gap: 12px; margin-top: 22px; }
     .social a {
       width: 52px; height: 52px; display: grid; place-items: center;
       border-radius: 50%;
-      border: 1px solid var(--acero);
-      background: rgba(31,34,38,.72);
-      font-size: 1.3rem;
-      transition: border-color .2s, background .2s;
+      background: var(--blanco);
+      font-size: 1.4rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,.35);
+      transition: transform .15s;
     }
-    .social a:hover { border-color: var(--plata); background: var(--acero); }
+    .social a:hover { transform: translateY(-2px); }
 
     .scroll-hint { margin-top: 36px; color: var(--plata); font-size: .85rem; }
     .scroll-hint i { display: block; margin-top: 6px; }
@@ -198,13 +217,13 @@
       <p class="tagline">Enfocado en la salud dental de los tulumenses</p>
 
       <nav class="actions" style="margin-inline:auto" aria-label="Contacto">
-        <a class="btn btn-main" href="https://wa.me/529841873403?text=Hola,%20quisiera%20agendar%20una%20cita" target="_blank" rel="noopener">
+        <a class="btn btn-wa" href="https://wa.me/529841873403?text=Hola,%20quisiera%20agendar%20una%20cita" target="_blank" rel="noopener">
           <i class="fa-brands fa-whatsapp"></i> Agendar cita por WhatsApp
         </a>
-        <a class="btn btn-line" href="https://g.page/r/CZT7aVdfVu5SEBM/review" target="_blank" rel="noopener">
+        <a class="btn btn-line btn-review" href="https://g.page/r/CZT7aVdfVu5SEBM/review" target="_blank" rel="noopener">
           <i class="fa-solid fa-star"></i> Dejar reseña en Google
         </a>
-        <a class="btn btn-line" href="https://maps.app.goo.gl/9ZtXss2aP8SA1PSe9" target="_blank" rel="noopener">
+        <a class="btn btn-line btn-map" href="https://maps.app.goo.gl/9ZtXss2aP8SA1PSe9" target="_blank" rel="noopener">
           <i class="fa-solid fa-location-dot"></i> Cómo llegar
         </a>
       </nav>
@@ -241,7 +260,7 @@
         <h2>Tu opinión nos ayuda a mejorar</h2>
         <p class="lead">Si te atendimos en Luvital, cuéntanos cómo te fue. Solo toma un minuto.</p>
         <a class="btn btn-main" href="https://g.page/r/CZT7aVdfVu5SEBM/review" target="_blank" rel="noopener">
-          <i class="fa-brands fa-google" style="color:#1a73e8"></i> Escribir una reseña
+          <i class="fa-brands fa-google"></i> Escribir una reseña
         </a>
       </div>
     </section>
@@ -252,7 +271,7 @@
           <h2>Visítanos en Tulum</h2>
           <p class="lead" style="margin-bottom:0">Abre la ubicación en Google Maps y llega directo a tu cita.</p>
         </div>
-        <a class="btn btn-line" href="https://maps.app.goo.gl/9ZtXss2aP8SA1PSe9" target="_blank" rel="noopener">
+        <a class="btn btn-line btn-map" href="https://maps.app.goo.gl/9ZtXss2aP8SA1PSe9" target="_blank" rel="noopener">
           <i class="fa-solid fa-location-dot"></i> Abrir en Google Maps
         </a>
       </div>
