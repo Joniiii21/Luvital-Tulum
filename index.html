@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dentista en Tulum | Luvital Consultorio Dental</title>
-  <meta name="description" content="Dentista en Tulum, Quintana Roo. Luvital ofrece limpieza, blanqueamiento, ortodoncia, restauraciones, cirugías y extracciones. Agenda tu cita por WhatsApp.">
+  <meta name="description" content="Dentista en Tulum, Quintana Roo. Conoce los tratamientos de Luvital, consulta horarios y agenda tu cita en línea.">
   <link rel="canonical" href="https://luvital-tulum.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
   <meta property="og:title" content="Dentista en Tulum | Luvital Consultorio Dental">
-  <meta property="og:description" content="Agenda tu cita por WhatsApp, encuentra la ubicación y conoce nuestros tratamientos dentales en Tulum.">
+  <meta property="og:description" content="Agenda tu cita en línea o por WhatsApp, consulta horarios y encuentra Luvital en Google Maps.">
   <meta property="og:url" content="https://luvital-tulum.vercel.app/">
   <meta property="og:image" content="https://luvital-tulum.vercel.app/logoluv.png">
   <link rel="icon" href="logoluv.png">
@@ -23,8 +23,29 @@
     "image": "https://luvital-tulum.vercel.app/logoluv.png",
     "telephone": "+529841873403",
     "areaServed": "Tulum, Quintana Roo, México",
-    "address": { "@type": "PostalAddress", "addressLocality": "Tulum", "addressRegion": "Quintana Roo", "addressCountry": "MX" },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Orión Norte entre Tunkul y Ookot, Manzana 59 Lote 03",
+      "addressLocality": "Tulum",
+      "addressRegion": "Quintana Roo",
+      "postalCode": "77760",
+      "addressCountry": "MX"
+    },
     "hasMap": "https://maps.app.goo.gl/9ZtXss2aP8SA1PSe9",
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Saturday"],
+        "opens": "10:00",
+        "closes": "20:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Thursday", "Friday"],
+        "opens": "17:00",
+        "closes": "20:00"
+      }
+    ],
     "sameAs": [
       "https://www.instagram.com/luvitalconsultoriodental",
       "https://www.facebook.com/share/1DivYdAotk/"
@@ -213,11 +234,70 @@
     footer .links { display: flex; justify-content: center; gap: 22px; margin-bottom: 12px; font-size: 1.2rem; }
     footer .links a:hover { color: var(--blanco); }
 
+
+    /* Agenda en línea */
+    .booking-layout { display: grid; gap: 22px; align-items: start; }
+    .booking-card, .hours-card, .address-card {
+      background: rgba(31,34,38,.92); border: 1px solid var(--acero);
+      border-radius: var(--radio); padding: 22px;
+    }
+    .booking-form { display: grid; gap: 15px; }
+    .form-field { display: grid; gap: 7px; }
+    .form-field label, .field-label { color: var(--niebla); font-size: .92rem; font-weight: 600; }
+    .form-field input, .form-field select {
+      width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid var(--acero); background: #111316; color: var(--blanco);
+      font: inherit; color-scheme: dark;
+    }
+    .form-field input:focus, .form-field select:focus {
+      outline: 2px solid var(--plata); outline-offset: 2px;
+    }
+    .field-help { color: var(--plata); font-size: .82rem; }
+    .slots-head { display:flex; justify-content:space-between; gap:12px; align-items:center; }
+    .slots-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+    .slot-button {
+      display:flex; justify-content:space-between; gap:7px; align-items:center;
+      min-height:50px; padding:9px 11px; border-radius:10px;
+      border:1px solid #527b66; background:rgba(37,211,102,.08); color:var(--niebla);
+      font:inherit; text-align:left; cursor:pointer;
+    }
+    .slot-button small { font-size:.7rem; color:#9fe0b7; }
+    .slot-button.busy { border-color:#5b4444; background:rgba(220,80,80,.07); color:#bdb5b5; cursor:not-allowed; }
+    .slot-button.busy small { color:#d59c9c; }
+    .slot-button.selected { outline:2px solid var(--blanco); background:rgba(255,255,255,.14); }
+    .slot-button:disabled { opacity:.8; }
+    .status-message { min-height:24px; color:var(--plata); font-size:.88rem; }
+    .status-message.error { color:#ffaaa5; }
+    .status-message.success { color:#9fe0b7; }
+    .privacy-check { display:flex; align-items:flex-start; gap:10px; color:var(--plata); font-size:.82rem; }
+    .privacy-check input { margin-top:5px; accent-color:#25d366; flex:0 0 auto; }
+    .privacy-check a, .privacy-details a { text-decoration:underline; color:var(--niebla); }
+    .booking-submit { border:0; width:100%; cursor:pointer; }
+    .booking-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .booking-note { color:var(--plata); font-size:.83rem; }
+    .hours-list { display:grid; gap:10px; list-style:none; margin-top:14px; }
+    .hours-list li { display:flex; justify-content:space-between; gap:12px; padding-bottom:9px; border-bottom:1px solid rgba(169,174,181,.16); font-size:.9rem; }
+    .hours-list li:last-child { border-bottom:0; }
+    .hours-list span:last-child { color:var(--niebla); text-align:right; }
+    .map-frame {
+      width:100%; height:330px; border:0; border-radius:var(--radio);
+      filter:grayscale(.12) contrast(1.02); background:var(--carbon);
+    }
+    .address-line { color:var(--plata); margin:10px 0 16px; }
+    .privacy-details { margin-top:22px; border:1px solid var(--acero); border-radius:var(--radio); padding:16px 18px; background:rgba(22,24,27,.65); }
+    .privacy-details summary { color:var(--niebla); font-weight:600; cursor:pointer; }
+    .privacy-details p, .privacy-details li { color:var(--plata); font-size:.84rem; margin-top:10px; }
+    .privacy-details ul { padding-left:20px; }
+    .booking-layout .lead { margin-bottom:18px; }
+    .honeypot { position:absolute !important; left:-10000px !important; width:1px !important; height:1px !important; overflow:hidden !important; }
+
     @media (min-width: 720px) {
       .grid { grid-template-columns: repeat(3, 1fr); }
       .item { flex-direction: column; gap: 10px; }
       .item i { text-align: left; }
       .where { grid-template-columns: 1.3fr 1fr; align-items: center; }
+      .booking-layout { grid-template-columns: minmax(0,1.45fr) minmax(260px,.75fr); }
+      .slots-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
       section.block { padding: 88px 0; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -247,6 +327,7 @@
         <a class="btn btn-wa" href="https://wa.me/529841873403?text=Hola,%20quisiera%20agendar%20una%20cita" target="_blank" rel="noopener">
           <i class="fa-brands fa-whatsapp"></i> Agendar cita por WhatsApp
         </a>
+        <a class="btn btn-line" href="#agenda"><i class="fa-regular fa-calendar-check"></i> Agendar cita en línea</a>
         <a class="btn btn-line btn-review" href="https://g.page/r/CZT7aVdfVu5SEBM/review" target="_blank" rel="noopener">
           <i class="fa-solid fa-star"></i> Dejar reseña en Google
         </a>
@@ -281,6 +362,92 @@
       </div>
     </section>
 
+
+    <section class="block alt" id="agenda">
+      <div class="wrap">
+        <h2>Agenda tu cita en línea</h2>
+        <p class="lead">Elige el tipo de cita, la fecha y uno de los horarios disponibles. Cada espacio dura una hora y se confirma directamente en Google Calendar.</p>
+
+        <div class="booking-layout">
+          <div class="booking-card">
+            <form class="booking-form" id="booking-form">
+              <div class="form-field">
+                <label for="patient-name">Nombre completo *</label>
+                <input id="patient-name" name="name" type="text" autocomplete="name" maxlength="90" required placeholder="Nombre y apellidos">
+              </div>
+              <div class="form-field">
+                <label for="patient-phone">Número de teléfono *</label>
+                <input id="patient-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="Ej. 984 123 4567">
+                <span class="field-help">Escribe un número en el que podamos contactarte.</span>
+              </div>
+              <div class="form-field">
+                <label for="appointment-type">Tipo de cita *</label>
+                <select id="appointment-type" name="service" required>
+                  <option value="" selected disabled>Selecciona una opción</option>
+                  <option value="Valoración">Valoración</option>
+                  <option value="Limpieza dental">Limpieza dental</option>
+                </select>
+                <span class="field-help">La opción “Valoración” aplica para resinas, extracciones, cirugía o una revisión general. El tratamiento se determina después de la evaluación clínica.</span>
+              </div>
+              <div class="form-field">
+                <label for="appointment-date">Fecha *</label>
+                <input id="appointment-date" name="date" type="date" required>
+              </div>
+              <div class="form-field">
+                <div class="slots-head">
+                  <span class="field-label">Horarios disponibles *</span>
+                  <button class="btn btn-line" id="refresh-slots" type="button" style="padding:7px 11px;font-size:.78rem">Actualizar</button>
+                </div>
+                <div class="slots-grid" id="slots-grid" aria-live="polite">
+                  <p class="field-help">Selecciona una fecha para consultar los horarios.</p>
+                </div>
+                <input type="hidden" id="appointment-time" name="time" required>
+                <p class="field-help">Los horarios ocupados se muestran deshabilitados. La disponibilidad se consulta en Google Calendar al elegir la fecha.</p>
+              </div>
+              <label class="privacy-check">
+                <input id="privacy-consent" type="checkbox" required>
+                <span>He leído el <a href="#aviso-privacidad">aviso de privacidad</a> y autorizo el uso de estos datos únicamente para gestionar y dar seguimiento a mi cita.</span>
+              </label>
+              <div class="honeypot" aria-hidden="true">
+                <label for="company-website">Deja este campo vacío</label>
+                <input id="company-website" type="text" name="company-website" tabindex="-1" autocomplete="off">
+              </div>
+              <button class="btn btn-wa booking-submit" id="submit-booking" type="submit" disabled>
+                <i class="fa-regular fa-calendar-check"></i> Confirmar cita
+              </button>
+              <p class="status-message" id="booking-status" role="status" aria-live="polite">La agenda en línea está pendiente de conectarse con Google Calendar.</p>
+              <p class="booking-note">¿Necesitas cambiar o cancelar? Avísanos por <a href="https://wa.me/529841873403" target="_blank" rel="noopener" style="text-decoration:underline">WhatsApp</a> lo antes posible.</p>
+            </form>
+          </div>
+
+          <aside class="hours-card">
+            <h3 style="color:var(--blanco);font-size:1.08rem">Horarios de atención</h3>
+            <ul class="hours-list">
+              <li><span>Lunes</span><span>10:00 a.m. – 8:00 p.m.</span></li>
+              <li><span>Martes</span><span>10:00 a.m. – 8:00 p.m.</span></li>
+              <li><span>Miércoles</span><span>10:00 a.m. – 8:00 p.m.</span></li>
+              <li><span>Jueves</span><span>5:00 p.m. – 8:00 p.m.</span></li>
+              <li><span>Viernes</span><span>5:00 p.m. – 8:00 p.m.</span></li>
+              <li><span>Sábado</span><span>10:00 a.m. – 8:00 p.m.</span></li>
+              <li><span>Domingo</span><span>Cerrado</span></li>
+            </ul>
+            <p class="booking-note" style="margin-top:14px">Última cita: 7:00 p.m. · Duración de cada cita: 1 hora.</p>
+            <p class="booking-note" style="margin-top:10px">La disponibilidad puede cambiar mientras otras personas reservan. El sistema vuelve a verificar el espacio antes de confirmarlo.</p>
+          </aside>
+        </div>
+
+        <details class="privacy-details" id="aviso-privacidad">
+          <summary>Aviso de privacidad para la agenda en línea</summary>
+          <p><strong style="color:var(--niebla)">Responsable:</strong> Luvital Consultorio Dental, con domicilio en Orión Norte entre Tunkul y Ookot, Manzana 59 Lote 03, C.P. 77760, Tulum, Quintana Roo. Teléfono de contacto: 984 187 3403.</p>
+          <p><strong style="color:var(--niebla)">Datos y finalidad:</strong> para agendar y administrar la cita se solicitan nombre completo, número telefónico, tipo de cita, fecha y hora. Se utilizarán para registrar la reserva y contactar al paciente en relación con ella. Este formulario no solicita síntomas, diagnósticos, estudios ni expediente clínico.</p>
+          <p><strong style="color:var(--niebla)">Almacenamiento:</strong> la página no mantiene una base de datos propia de pacientes. Los datos de la reserva se envían a Google Calendar de la cuenta administrada por el consultorio para organizar la agenda. El evento podrá ser consultado por las personas autorizadas por Luvital para gestionar citas.</p>
+          <p><strong style="color:var(--niebla)">Derechos y contacto:</strong> para solicitar acceso, rectificación, cancelación u oposición al tratamiento de los datos, o pedir que se limite su uso o divulgación, comunícate con Luvital al 984 187 3403. No incluyas información médica en el formulario de reservación.</p>
+          <p><strong style="color:var(--niebla)">Cambios al aviso:</strong> cualquier actualización de este aviso se publicará en esta misma sección de la página.</p>
+          <p class="booking-note">Aviso informativo inicial para la agenda. Antes de publicar, el consultorio debe validar la identidad legal exacta de la persona responsable, los medios formales para atender solicitudes de privacidad y el aviso integral aplicable.</p>
+        </details>
+      </div>
+    </section>
+
     <section class="block alt reviews" id="resenas">
       <div class="wrap">
         <div class="stars" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
@@ -293,14 +460,22 @@
     </section>
 
     <section class="block" id="ubicacion">
-      <div class="wrap where">
-        <div>
-          <h2>Visítanos en Tulum</h2>
-          <p class="lead" style="margin-bottom:0">Abre la ubicación en Google Maps y llega directo a tu cita.</p>
+      <div class="wrap">
+        <h2>Visítanos en Tulum</h2>
+        <p class="lead">Encuentra Luvital y consulta cómo llegar directamente desde Google Maps.</p>
+        <div class="where">
+          <div class="address-card">
+            <h3 style="color:var(--blanco);font-size:1.08rem">Luvital Consultorio Dental</h3>
+            <p class="address-line">Orión Norte entre Tunkul y Ookot, Manzana 59 Lote 03, C.P. 77760, Tulum, Quintana Roo, México.</p>
+            <a class="btn btn-line btn-map" href="https://maps.app.goo.gl/9ZtXss2aP8SA1PSe9" target="_blank" rel="noopener">
+              <i class="fa-solid fa-location-dot"></i> Abrir en Google Maps
+            </a>
+            <p class="booking-note" style="margin-top:15px">Tel. 984 187 3403</p>
+          </div>
+          <div class="address-card" style="padding:10px">
+            <iframe class="map-frame" title="Ubicación de Luvital Consultorio Dental en Google Maps" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.google.com/maps?q=Orion%20Norte%20entre%20Tunkul%20y%20Ookot%2C%20Manzana%2059%20Lote%2003%2C%2077760%20Tulum%2C%20Quintana%20Roo%2C%20Mexico&output=embed" allowfullscreen></iframe>
+          </div>
         </div>
-        <a class="btn btn-line btn-map" href="https://maps.app.goo.gl/9ZtXss2aP8SA1PSe9" target="_blank" rel="noopener">
-          <i class="fa-solid fa-location-dot"></i> Abrir en Google Maps
-        </a>
       </div>
     </section>
   </main>
@@ -316,6 +491,228 @@
     </div>
   </footer>
 
-  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Después de publicar Google Apps Script, pega aquí la URL /exec de la implementación.
+    const LUVITAL_CALENDAR_API = 'PEGA_AQUI_LA_URL_DE_APPS_SCRIPT';
+    const TULUM_TIME_ZONE = 'America/Cancun';
+
+    const bookingForm = document.getElementById('booking-form');
+    const dateInput = document.getElementById('appointment-date');
+    const slotsGrid = document.getElementById('slots-grid');
+    const timeInput = document.getElementById('appointment-time');
+    const statusBox = document.getElementById('booking-status');
+    const submitButton = document.getElementById('submit-booking');
+    const refreshButton = document.getElementById('refresh-slots');
+
+    function isApiConfigured() {
+      return /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec(?:\?.*)?$/.test(LUVITAL_CALENDAR_API);
+    }
+
+    function tulumToday() {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: TULUM_TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(new Date());
+      const part = Object.fromEntries(parts.map(p => [p.type, p.value]));
+      return `${part.year}-${part.month}-${part.day}`;
+    }
+
+    function setStatus(message, type = '') {
+      statusBox.textContent = message;
+      statusBox.className = `status-message ${type}`.trim();
+    }
+
+    function jsonp(params, timeoutMs = 12000) {
+      return new Promise((resolve, reject) => {
+        const callbackName = 'luvitalcb_' + Math.random().toString(36).slice(2);
+        const script = document.createElement('script');
+        let finished = false;
+        const cleanup = () => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(timer);
+          script.remove();
+          delete window[callbackName];
+        };
+        const timer = setTimeout(() => {
+          cleanup();
+          reject(new Error('No se pudo consultar Google Calendar.'));
+        }, timeoutMs);
+        window[callbackName] = data => {
+          cleanup();
+          resolve(data);
+        };
+        script.onerror = () => {
+          cleanup();
+          reject(new Error('No se pudo conectar con la agenda.'));
+        };
+        const url = new URL(LUVITAL_CALENDAR_API);
+        Object.entries({ ...params, callback: callbackName, ts: Date.now() }).forEach(([key, value]) => {
+          url.searchParams.set(key, value);
+        });
+        script.src = url.toString();
+        document.head.appendChild(script);
+      });
+    }
+
+    function renderSlots(slots) {
+      slotsGrid.replaceChildren();
+      timeInput.value = '';
+      if (!Array.isArray(slots) || slots.length === 0) {
+        const msg = document.createElement('p');
+        msg.className = 'field-help';
+        msg.textContent = 'No hay horarios disponibles para esta fecha. Elige otro día.';
+        slotsGrid.appendChild(msg);
+        return;
+      }
+      slots.forEach(slot => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = `slot-button ${slot.available ? '' : 'busy'}`.trim();
+        button.disabled = !slot.available;
+        const time = document.createElement('span');
+        time.textContent = slot.time;
+        const label = document.createElement('small');
+        label.textContent = slot.available ? 'Disponible' : 'Ocupado';
+        button.append(time, label);
+        if (slot.available) {
+          button.addEventListener('click', () => {
+            document.querySelectorAll('.slot-button.selected').forEach(el => el.classList.remove('selected'));
+            button.classList.add('selected');
+            timeInput.value = slot.time;
+            submitButton.disabled = !isApiConfigured() || !bookingForm.checkValidity() || !timeInput.value;
+            setStatus(`Seleccionaste las ${slot.time}. Completa los datos para confirmar.`);
+          });
+        }
+        slotsGrid.appendChild(button);
+      });
+    }
+
+    async function loadAvailability() {
+      timeInput.value = '';
+      submitButton.disabled = true;
+      slotsGrid.replaceChildren();
+      if (!dateInput.value) {
+        const msg = document.createElement('p');
+        msg.className = 'field-help';
+        msg.textContent = 'Selecciona una fecha para consultar los horarios.';
+        slotsGrid.appendChild(msg);
+        return;
+      }
+      if (!isApiConfigured()) {
+        const msg = document.createElement('p');
+        msg.className = 'field-help';
+        msg.textContent = 'La agenda se activará cuando se conecte Google Calendar.';
+        slotsGrid.appendChild(msg);
+        setStatus('Falta configurar la conexión con Google Calendar.');
+        return;
+      }
+      const loading = document.createElement('p');
+      loading.className = 'field-help';
+      loading.textContent = 'Consultando disponibilidad en tiempo real…';
+      slotsGrid.appendChild(loading);
+      setStatus('Consultando Google Calendar…');
+      try {
+        const result = await jsonp({ action: 'availability', date: dateInput.value });
+        if (!result || result.ok !== true) throw new Error(result?.message || 'Respuesta no válida de la agenda.');
+        renderSlots(result.slots || []);
+        setStatus(result.message || 'Disponibilidad actualizada.');
+      } catch (error) {
+        slotsGrid.replaceChildren();
+        const msg = document.createElement('p');
+        msg.className = 'field-help';
+        msg.textContent = 'No fue posible consultar la agenda. Intenta actualizar o contáctanos por WhatsApp.';
+        slotsGrid.appendChild(msg);
+        setStatus(error.message, 'error');
+      }
+    }
+
+    async function waitForBooking(requestId) {
+      for (let attempt = 0; attempt < 18; attempt++) {
+        const result = await jsonp({ action: 'status', requestId }, 10000);
+        if (result && result.status && result.status !== 'pending') return result;
+        await new Promise(resolve => setTimeout(resolve, 700));
+      }
+      return { status: 'unknown' };
+    }
+
+    dateInput.min = tulumToday();
+    dateInput.addEventListener('change', loadAvailability);
+    refreshButton.addEventListener('click', loadAvailability);
+
+    bookingForm.addEventListener('input', () => {
+      submitButton.disabled = !isApiConfigured() || !bookingForm.checkValidity() || !timeInput.value;
+    });
+    bookingForm.addEventListener('change', () => {
+      submitButton.disabled = !isApiConfigured() || !bookingForm.checkValidity() || !timeInput.value;
+    });
+
+    bookingForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!isApiConfigured()) {
+        setStatus('La agenda todavía no está conectada con Google Calendar.', 'error');
+        return;
+      }
+      if (!bookingForm.reportValidity() || !timeInput.value) {
+        setStatus('Completa los datos y selecciona un horario disponible.', 'error');
+        return;
+      }
+      const phoneDigits = document.getElementById('patient-phone').value.replace(/\D/g, '');
+      if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+        setStatus('Revisa el número de teléfono. Debe contener entre 10 y 15 dígitos.', 'error');
+        return;
+      }
+      const requestId = (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : `${Date.now()}_${Math.random().toString(36).slice(2)}`;
+      const payload = {
+        action: 'book',
+        requestId,
+        name: document.getElementById('patient-name').value.trim(),
+        phone: document.getElementById('patient-phone').value.trim(),
+        service: document.getElementById('appointment-type').value,
+        date: dateInput.value,
+        time: timeInput.value,
+        privacyConsent: document.getElementById('privacy-consent').checked,
+        website: document.getElementById('company-website').value
+      };
+      submitButton.disabled = true;
+      setStatus('Registrando tu cita en Google Calendar. No cierres esta página…');
+      try {
+        // no-cors evita el preflight de Apps Script; el resultado se confirma consultando el estado por JSONP.
+        await fetch(LUVITAL_CALENDAR_API, {
+          method: 'POST', mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const result = await waitForBooking(requestId);
+        if (result.status === 'success') {
+          setStatus(`¡Cita registrada! ${result.dateLabel || payload.date} a las ${result.time || payload.time}. Te esperamos en Luvital.`, 'success');
+          bookingForm.reset();
+          dateInput.min = tulumToday();
+          dateInput.value = payload.date;
+          await loadAvailability();
+          setStatus(`¡Cita registrada en Google Calendar para el ${result.dateLabel || payload.date} a las ${result.time || payload.time}!`, 'success');
+        } else if (result.status === 'unavailable') {
+          setStatus('Ese horario acaba de ocuparse. Elige otro espacio disponible.', 'error');
+          await loadAvailability();
+        } else if (result.status === 'error') {
+          setStatus(result.message || 'No se pudo registrar la cita. Intenta nuevamente.', 'error');
+          await loadAvailability();
+        } else {
+          setStatus('No pudimos confirmar la respuesta de Google Calendar. Antes de repetir la reserva, contáctanos por WhatsApp para comprobar que no se haya registrado.', 'error');
+          await loadAvailability();
+        }
+      } catch (error) {
+        setStatus('No se pudo conectar con Google Calendar. Intenta nuevamente o agenda por WhatsApp.', 'error');
+        submitButton.disabled = false;
+      }
+    });
+
+    if (!isApiConfigured()) {
+      setStatus('La agenda en línea está pendiente de conectarse con Google Calendar.');
+    }
+  </script>
 </body>
 </html>
