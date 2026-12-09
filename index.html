@@ -473,7 +473,7 @@
             <p class="booking-note" style="margin-top:15px">Tel. 984 187 3403</p>
           </div>
           <div class="address-card" style="padding:10px">
-            <iframe class="map-frame" title="Ubicación de Luvital Consultorio Dental en Google Maps" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.google.com/maps?q=Orion%20Norte%20entre%20Tunkul%20y%20Ookot%2C%20Manzana%2059%20Lote%2003%2C%2077760%20Tulum%2C%20Quintana%20Roo%2C%20Mexico&output=embed" allowfullscreen></iframe>
+            <iframe class="map-frame" title="Ubicación de Luvital Consultorio Dental en Google Maps" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://maps.app.goo.gl/fi2G3w3cL88mVvyHA" allowfullscreen></iframe>
           </div>
         </div>
       </div>
@@ -495,7 +495,7 @@
     document.getElementById('y').textContent = new Date().getFullYear();
 
     // Después de publicar Google Apps Script, pega aquí la URL /exec de la implementación.
-    const LUVITAL_CALENDAR_API = 'PEGA_AQUI_LA_URL_DE_APPS_SCRIPT';
+    const LUVITAL_CALENDAR_API = 'https://script.google.com/macros/s/AKfycbykVMg2Gtrf-CUskvit-nIBUYfZfX2wceBcqnahOQL2cfwb2yuYcR4v_C6AhK4w9wY/exec';
     const TULUM_TIME_ZONE = 'America/Cancun';
 
     const bookingForm = document.getElementById('booking-form');
@@ -612,7 +612,7 @@
       loading.className = 'field-help';
       loading.textContent = 'Consultando disponibilidad en tiempo real…';
       slotsGrid.appendChild(loading);
-      setStatus('Consultando Google Calendar…');
+      setStatus('Consultando Calendario…');
       try {
         const result = await jsonp({ action: 'availability', date: dateInput.value });
         if (!result || result.ok !== true) throw new Error(result?.message || 'Respuesta no válida de la agenda.');
@@ -693,7 +693,7 @@
           dateInput.min = tulumToday();
           dateInput.value = payload.date;
           await loadAvailability();
-          setStatus(`¡Cita registrada en Google Calendar para el ${result.dateLabel || payload.date} a las ${result.time || payload.time}!`, 'success');
+          setStatus(`¡Cita registrada para el ${result.dateLabel || payload.date} a las ${result.time || payload.time}!`, 'success');
         } else if (result.status === 'unavailable') {
           setStatus('Ese horario acaba de ocuparse. Elige otro espacio disponible.', 'error');
           await loadAvailability();
