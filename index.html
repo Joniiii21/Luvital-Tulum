@@ -31,7 +31,7 @@
       "postalCode": "77760",
       "addressCountry": "MX"
     },
-    "hasMap": "https://maps.app.goo.gl/9ZtXss2aP8SA1PSe9",
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=20.2164374%2C-87.4624866",
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
@@ -291,6 +291,37 @@
     .booking-layout .lead { margin-bottom:18px; }
     .honeypot { position:absolute !important; left:-10000px !important; width:1px !important; height:1px !important; overflow:hidden !important; }
 
+    /* Confirmación de cita: modal grande, visible y fácil de cerrar. */
+    body.booking-modal-open { overflow: hidden; }
+    .booking-success-modal[hidden] { display: none !important; }
+    .booking-success-modal {
+      position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
+      padding: 20px; background: rgba(0,0,0,.78); backdrop-filter: blur(7px);
+    }
+    .booking-success-dialog {
+      width: min(100%, 540px); padding: clamp(26px, 6vw, 42px);
+      border: 1px solid #59615d; border-radius: 22px; background: #1f2226;
+      box-shadow: 0 24px 90px rgba(0,0,0,.55); text-align: center;
+      animation: booking-pop .22s ease-out;
+    }
+    .booking-success-icon {
+      width: 76px; height: 76px; display: grid; place-items: center; margin: 0 auto 20px;
+      border-radius: 50%; background: rgba(37,211,102,.13); color: #55df8b; font-size: 2.35rem;
+      border: 1px solid rgba(85,223,139,.45);
+    }
+    .booking-success-kicker { color: #9fe0b7; font-size: .75rem; font-weight: 700; letter-spacing: .16em; margin-bottom: 12px; }
+    .booking-success-dialog h2 { font-size: clamp(2rem, 7vw, 2.65rem); margin-bottom: 12px; }
+    .booking-success-copy { color: var(--plata); margin: 0 auto 22px; max-width: 38ch; }
+    .booking-success-details {
+      display: grid; gap: 5px; padding: 17px 18px; margin: 0 0 24px;
+      border: 1px solid var(--acero); border-radius: 13px; background: rgba(0,0,0,.18);
+    }
+    .booking-success-details span { color: var(--plata); font-size: .9rem; }
+    .booking-success-details strong { color: var(--blanco); font-size: clamp(1.35rem, 5vw, 1.75rem); }
+    .booking-success-dialog .btn { min-height: 54px; }
+    @keyframes booking-pop { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @media (prefers-reduced-motion: reduce) { .booking-success-dialog { animation: none; } }
+
     @media (min-width: 720px) {
       .grid { grid-template-columns: repeat(3, 1fr); }
       .item { flex-direction: column; gap: 10px; }
@@ -331,7 +362,7 @@
         <a class="btn btn-line btn-review" href="https://g.page/r/CZT7aVdfVu5SEBM/review" target="_blank" rel="noopener">
           <i class="fa-solid fa-star"></i> Dejar reseña en Google
         </a>
-        <a class="btn btn-line btn-map" href="https://maps.app.goo.gl/9ZtXss2aP8SA1PSe9" target="_blank" rel="noopener">
+        <a class="btn btn-line btn-map" href="https://www.google.com/maps/dir/?api=1&destination=20.2164374%2C-87.4624866" target="_blank" rel="noopener">
           <i class="fa-solid fa-location-dot"></i> Cómo llegar
         </a>
       </nav>
@@ -467,18 +498,33 @@
           <div class="address-card">
             <h3 style="color:var(--blanco);font-size:1.08rem">Luvital Consultorio Dental</h3>
             <p class="address-line">Orión Norte entre Tunkul y Ookot, Manzana 59 Lote 03, C.P. 77760, Tulum, Quintana Roo, México.</p>
-            <a class="btn btn-line btn-map" href="https://maps.app.goo.gl/9ZtXss2aP8SA1PSe9" target="_blank" rel="noopener">
+            <a class="btn btn-line btn-map" href="https://www.google.com/maps/dir/?api=1&destination=20.2164374%2C-87.4624866" target="_blank" rel="noopener">
               <i class="fa-solid fa-location-dot"></i> Abrir en Google Maps
             </a>
             <p class="booking-note" style="margin-top:15px">Tel. 984 187 3403</p>
           </div>
           <div class="address-card" style="padding:10px">
-            <iframe class="map-frame" title="Ubicación de Luvital Consultorio Dental en Google Maps" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://maps.app.goo.gl/fi2G3w3cL88mVvyHA" allowfullscreen></iframe>
+            <iframe class="map-frame" title="Ubicación de Luvital Consultorio Dental en Google Maps" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3744.0212643346963!2d-87.46248659999999!3d20.216437400000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f4fd7b09636f6e3%3A0x52ee565f5769fb94!2sConsultorio%20Dental%20Luvital!5e0!3m2!1ses-419!2smx!4v1796841036548!5m2!1ses-419!2smx" allowfullscreen></iframe>
           </div>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- Se muestra únicamente cuando Google Calendar confirma la reserva. -->
+  <div class="booking-success-modal" id="booking-success-modal" hidden>
+    <div class="booking-success-dialog" role="dialog" aria-modal="true" aria-labelledby="booking-success-title" aria-describedby="booking-success-copy">
+      <div class="booking-success-icon" aria-hidden="true"><i class="fa-solid fa-check"></i></div>
+      <p class="booking-success-kicker">LUVITAL · CONSULTORIO DENTAL</p>
+      <h2 id="booking-success-title">¡Tu cita quedó registrada!</h2>
+      <p class="booking-success-copy" id="booking-success-copy">Tu espacio se registró correctamente en nuestra agenda. Te esperamos.</p>
+      <div class="booking-success-details">
+        <span id="booking-success-date">Fecha confirmada</span>
+        <strong id="booking-success-time">Hora confirmada</strong>
+      </div>
+      <button class="btn btn-wa booking-submit" id="close-success-modal" type="button">Aceptar y seguir explorando</button>
+    </div>
+  </div>
 
   <footer>
     <div class="wrap">
@@ -505,6 +551,28 @@
     const statusBox = document.getElementById('booking-status');
     const submitButton = document.getElementById('submit-booking');
     const refreshButton = document.getElementById('refresh-slots');
+    const successModal = document.getElementById('booking-success-modal');
+    const successDate = document.getElementById('booking-success-date');
+    const successTime = document.getElementById('booking-success-time');
+    const closeSuccessButton = document.getElementById('close-success-modal');
+
+    function showSuccessModal(dateLabel, timeLabel) {
+      successDate.textContent = dateLabel;
+      successTime.textContent = timeLabel;
+      successModal.hidden = false;
+      document.body.classList.add('booking-modal-open');
+      closeSuccessButton.focus();
+    }
+
+    function hideSuccessModal() {
+      successModal.hidden = true;
+      document.body.classList.remove('booking-modal-open');
+    }
+
+    closeSuccessButton.addEventListener('click', hideSuccessModal);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !successModal.hidden) hideSuccessModal();
+    });
 
     function isApiConfigured() {
       return /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec(?:\?.*)?$/.test(LUVITAL_CALENDAR_API);
@@ -688,12 +756,13 @@
         });
         const result = await waitForBooking(requestId);
         if (result.status === 'success') {
-          setStatus(`¡Cita registrada! ${result.dateLabel || payload.date} a las ${result.time || payload.time}. Te esperamos en Luvital.`, 'success');
+          const confirmedDate = result.dateLabel || payload.date;
+          const confirmedTime = result.time || payload.time;
           bookingForm.reset();
           dateInput.min = tulumToday();
           dateInput.value = payload.date;
           await loadAvailability();
-          setStatus(`¡Cita registrada para el ${result.dateLabel || payload.date} a las ${result.time || payload.time}!`, 'success');
+          showSuccessModal(confirmedDate, confirmedTime);
         } else if (result.status === 'unavailable') {
           setStatus('Ese horario acaba de ocuparse. Elige otro espacio disponible.', 'error');
           await loadAvailability();
