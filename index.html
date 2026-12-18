@@ -139,7 +139,7 @@
       padding: 16px 18px;
       border-radius: var(--radio);
       font-weight: 600; font-size: .98rem;
-      transition: transform .15s, background .2s, border-color .2s;
+      transition: transform .15s, background .2s, border-color .2s, box-shadow .2s;
     }
     .btn i { font-size: 1.2rem; }
     .btn:active { transform: scale(.97); }
@@ -153,6 +153,16 @@
       backdrop-filter: blur(8px);
     }
     .btn-line:hover { border-color: var(--plata); }
+
+    /* Resplandor blanco para Agendar cita en línea */
+    .btn-glow-white {
+      border-color: rgba(255,255,255,.55);
+      box-shadow: 0 0 24px rgba(255,255,255,.32), 0 8px 26px rgba(255,255,255,.14);
+    }
+    .btn-glow-white:hover {
+      border-color: var(--blanco);
+      box-shadow: 0 0 34px rgba(255,255,255,.48), 0 10px 30px rgba(255,255,255,.22);
+    }
 
     /* Colores de marca para identificar cada acción */
     .fa-whatsapp  { color: #25d366; }
@@ -233,7 +243,6 @@
     }
     footer .links { display: flex; justify-content: center; gap: 22px; margin-bottom: 12px; font-size: 1.2rem; }
     footer .links a:hover { color: var(--blanco); }
-
 
     /* Agenda en línea */
     .booking-layout { display: grid; gap: 22px; align-items: start; }
@@ -358,7 +367,7 @@
         <a class="btn btn-wa" href="https://wa.me/529841873403?text=Hola,%20quisiera%20agendar%20una%20cita" target="_blank" rel="noopener">
           <i class="fa-brands fa-whatsapp"></i> Agendar cita por WhatsApp
         </a>
-        <a class="btn btn-line" href="#agenda"><i class="fa-regular fa-calendar-check"></i> Agendar cita en línea</a>
+        <a class="btn btn-line btn-glow-white" href="#agenda"><i class="fa-regular fa-calendar-check"></i> Agendar cita en línea</a>
         <a class="btn btn-line btn-review" href="https://g.page/r/CZT7aVdfVu5SEBM/review" target="_blank" rel="noopener">
           <i class="fa-solid fa-star"></i> Dejar reseña en Google
         </a>
@@ -392,7 +401,6 @@
         </div>
       </div>
     </section>
-
 
     <section class="block alt" id="agenda">
       <div class="wrap">
@@ -748,7 +756,6 @@
       submitButton.disabled = true;
       setStatus('Registrando tu cita en Google Calendar. No cierres esta página…');
       try {
-        // no-cors evita el preflight de Apps Script; el resultado se confirma consultando el estado por JSONP.
         await fetch(LUVITAL_CALENDAR_API, {
           method: 'POST', mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
