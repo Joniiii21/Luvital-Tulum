@@ -512,7 +512,7 @@
             <p class="booking-note" style="margin-top:15px">Tel. 984 187 3403</p>
           </div>
           <div class="address-card" style="padding:10px">
-            <iframe class="map-frame" title="Ubicación de Luvital Consultorio Dental en Google Maps" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3744.0212643346963!2d-87.46248659999999!3d20.216437400000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f4fd7b09636f6e3%3A0x52ee565f5769fb94!2sConsultorio%20Dental%20Luvital!5e0!3m2!1ses-419!2smx!4v1796841036548!5m2!1ses-419!2smx" allowfullscreen></iframe>
+            <iframe class="map-frame" title="Ubicación de Luvital Consultorio Dental en Google Maps" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3744.0211436505615!2d-87.46506152530671!3d20.216442415183696!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f4fd7b09636f6e3%3A0x52ee565f5769fb94!2sConsultorio%20Dental%20Luvital!5e0!3m2!1ses-419!2smx!4v1797963665490!5m2!1ses-419!2smx" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
         </div>
       </div>
@@ -679,14 +679,14 @@
       if (!isApiConfigured()) {
         const msg = document.createElement('p');
         msg.className = 'field-help';
-        msg.textContent = 'La agenda se activará cuando se conecte Google Calendar.';
+        msg.textContent = 'La agenda se activará cuando se conecte con el calendario.';
         slotsGrid.appendChild(msg);
-        setStatus('Falta configurar la conexión con Google Calendar.');
+        setStatus('Falta configurar la conexión.');
         return;
       }
       const loading = document.createElement('p');
       loading.className = 'field-help';
-      loading.textContent = 'Consultando disponibilidad en tiempo real…';
+      loading.textContent = 'Consultando disponibilidad…';
       slotsGrid.appendChild(loading);
       setStatus('Consultando Calendario…');
       try {
@@ -727,7 +727,7 @@
     bookingForm.addEventListener('submit', async event => {
       event.preventDefault();
       if (!isApiConfigured()) {
-        setStatus('La agenda todavía no está conectada con Google Calendar.', 'error');
+        setStatus('La agenda todavía no está conectada.', 'error');
         return;
       }
       if (!bookingForm.reportValidity() || !timeInput.value) {
@@ -736,7 +736,7 @@
       }
       const phoneDigits = document.getElementById('patient-phone').value.replace(/\D/g, '');
       if (phoneDigits.length < 10 || phoneDigits.length > 15) {
-        setStatus('Revisa el número de teléfono. Debe contener entre 10 y 15 dígitos.', 'error');
+        setStatus('Revisa el número de teléfono. Debe contener 10 dígitos.', 'error');
         return;
       }
       const requestId = (window.crypto && crypto.randomUUID)
@@ -754,7 +754,7 @@
         website: document.getElementById('company-website').value
       };
       submitButton.disabled = true;
-      setStatus('Registrando tu cita en Google Calendar. No cierres esta página…');
+      setStatus('Registrando tu cita en el calendario. No cierres esta página…');
       try {
         await fetch(LUVITAL_CALENDAR_API, {
           method: 'POST', mode: 'no-cors',
@@ -777,17 +777,17 @@
           setStatus(result.message || 'No se pudo registrar la cita. Intenta nuevamente.', 'error');
           await loadAvailability();
         } else {
-          setStatus('No pudimos confirmar la respuesta de Google Calendar. Antes de repetir la reserva, contáctanos por WhatsApp para comprobar que no se haya registrado.', 'error');
+          setStatus('No pudimos confirmar la respuesta del calendario. Antes de repetir la reserva, contáctanos por WhatsApp para comprobar que no se haya registrado.', 'error');
           await loadAvailability();
         }
       } catch (error) {
-        setStatus('No se pudo conectar con Google Calendar. Intenta nuevamente o agenda por WhatsApp.', 'error');
+        setStatus('No se pudo conectar con el calendario. Intenta nuevamente o agenda por WhatsApp.', 'error');
         submitButton.disabled = false;
       }
     });
 
     if (!isApiConfigured()) {
-      setStatus('La agenda en línea está pendiente de conectarse con Google Calendar.');
+      setStatus('La agenda en línea está pendiente de conectarse con el calendario.');
     }
   </script>
 </body>
